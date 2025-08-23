@@ -1,3 +1,5 @@
+do not click copy button, just copy it manually or it will not work!!!! (dont copy this message)
+
 var script = document.createElement("script");
 script.src = "https://cdn.jsdelivr.net/npm/sweetalert2@11";
 document.head.appendChild(script);
