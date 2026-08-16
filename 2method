@@ -1,5 +1,3 @@
-do not click copy button, just copy it manually or it will not work!!!! (dont copy this message)
-
 var script = document.createElement("script");
 script.src = "https://cdn.jsdelivr.net/npm/sweetalert2@11";
 document.head.appendChild(script);
@@ -7,7 +5,6 @@ document.head.appendChild(script);
 script.onload = function() {
   console.log("SweetAlert2 loaded!");
 
-  // Create style element
   var style = document.createElement("style");
   style.innerHTML = `
     /* Style for the cheat menu */
@@ -174,7 +171,6 @@ script.onload = function() {
   `;
   document.head.appendChild(style);
 
-// Create cheat menu element
   var cheatMenu = document.createElement("div");
   cheatMenu.id = "cheatMenu";
   cheatMenu.className = "hidden";
@@ -432,19 +428,19 @@ script.onload = function() {
     </div>
     <div class="button-container" style="width: calc(33.33% - 10px);">
       <button id="get_all_pet_gear">Get All Pet Gear</button>
-      <div class="description">[CLIENT SIDE] Adds all pet gear to the player's inventory. DOES NOT SAVE, JUST FOR VISUALS!</div>
+      <div class="description">[CLIENT SIDE] Adds all pet gear to the player's inventory.</div>
     </div>
     <div class="button-container" style="width: calc(33.33% - 10px);">
       <button id="get_specific_pet_hat">Get Specific Pet Hat</button>
-      <div class="description">[CLIENT SIDE] Adds a specific pet hat to the player's inventory. DOES NOT SAVE, JUST FOR VISUALS!</div>
+      <div class="description">[CLIENT SIDE] Adds a specific pet hat to the player's inventory.</div>
     </div>
     <div class="button-container" style="width: calc(33.33% - 10px);">
       <button id="get_specific_pet_relic">Get Specific Pet Relic</button>
-      <div class="description">[CLIENT SIDE] Adds a specific pet relic to the player's inventory. DOES NOT SAVE, JUST FOR VISUALS!</div>
+      <div class="description">[CLIENT SIDE] Adds a specific pet relic to the player's inventory.</div>
     </div>
     <div class="button-container" style="width: calc(33.33% - 10px);">
       <button id="get_magicoin">Get Magicoin</button>
-      <div class="description">[CLIENT SIDE] Adds a specified amount of magicoins to the player's inventory. DOES NOT SAVE, JUST FOR VISUALS!</div>
+      <div class="description">[CLIENT SIDE] Adds a specified amount of magicoins to the player's inventory.</div>
     </div>
   </div>
   <div class="button-row">
@@ -569,7 +565,6 @@ script.onload = function() {
   `;
   document.body.appendChild(cheatMenu);
 
-// Additional functions
 
 function _0xd671(a, t) {
   var r = _0x5c4c();
@@ -736,7 +731,7 @@ function changeName(nameType) {
     var nameId = result.value;
     var source = Boot.prototype.game._state._current.user.source;
     if (nameType === 'nickname') {
-      if (nameId === '0') { // Check if the 'None' option was selected
+      if (nameId === '0') {
         source.appearance._name.nickname = null;
       } else {
         source.appearance._name.nickname = parseInt(nameId);
@@ -770,7 +765,6 @@ function changeName(nameType) {
   });
 }
 
-  // Get toggle buttons
   var noclipToggle = document.getElementById("noclip-toggle");
   var teleportClickToggle = document.getElementById("teleport-click-toggle");
   var invisibilityToggle = document.getElementById("invisibility-toggle");
@@ -821,7 +815,6 @@ var add_monster = document.getElementById("add_monster")
 var delete_all_pets = document.getElementById("delete_all_pets");
 var players_removal_toggle = document.getElementById("players-removal-toggle");
 
-// Verson 1.1 things:
 
 var get_all_pet_gear = document.getElementById("get_all_pet_gear");
 var get_specific_pet_hat = document.getElementById("get_specific_pet_hat");
@@ -840,7 +833,6 @@ var house_teleporter = document.getElementById("house_teleporter");
 var delete_specific_pet = document.getElementById("delete_specific_pet");
 var buy_house = document.getElementById("buy_house");
 
-// Add event listeners
 
 
 buy_house.addEventListener("click", function() {
@@ -922,7 +914,6 @@ delete_specific_pet.addEventListener("click", function() {
       let selectedIndex = result.value;
       kennel.splice(selectedIndex, 1);
 
-      // Force update kennel data reference to apply changes
       user.kennel._petData = [...kennel];
 
       Boot.prototype.game._state._current.user.source._saveEnabled = true;
@@ -980,7 +971,6 @@ bobbify_account.addEventListener("click", function() {
       player.equipment.setOutfit(19);
       player.equipment.setWeapon(19);
 
-      // Thank you to PXI-Fusion for the pre-made script.
 
     Swal.fire({
           title: 'Success!',
@@ -1248,18 +1238,15 @@ open_promo_egg.addEventListener("click", function() {
 house_teleporter.addEventListener("click", function() {
   let maps = Boot.prototype.game._state._current._world.zones.house.maps;
 
-  // Filter maps to include only those with 'preview' in their key name, or keys that are 'exit', 'exterior', or 'warden'
   let filteredMaps = Object.keys(maps).filter(mapKey => 
     mapKey.includes('preview') || ['exit', 'exterior', 'warden'].includes(mapKey)
   );
 
-  // Create an options object with map keys as the key and map names as the value
   let options = {};
   filteredMaps.forEach(mapKey => {
     options[mapKey] = maps[mapKey].name;  // Display the map's name (e.g., 'Modern Design')
   });
 
-  // If there are no valid options, display an error
   if (Object.keys(options).length === 0) {
     Swal.fire({
       title: 'Error!',
@@ -1273,7 +1260,6 @@ house_teleporter.addEventListener("click", function() {
     return;
   }
 
-  // Show the SweetAlert UI with the available maps
   Swal.fire({
     title: "Select a House",
     input: "select",
@@ -1290,7 +1276,7 @@ house_teleporter.addEventListener("click", function() {
       let selectedMapKey = result.value;  // This is the map key (tag), not the full map object
 
       if (maps[selectedMapKey]) {
-        // Teleport using the selected map key
+
         Boot.prototype.game._state._current._world.zones.house.teleport(selectedMapKey);
 
         Swal.fire({
@@ -1532,7 +1518,6 @@ plus_membership_toggle.addEventListener("click", function() {
 
 
 
-// Magicoin script v v v v v v
 
 var _0x58ebd0 = _0xe59d;
 
@@ -1665,16 +1650,16 @@ function _0xe59d(x, a) {
 get_specific_pet_hat.addEventListener("click", function () {
 
   !async function t(){var r={};return await Promise.all(Array.from(document.scripts).map(async function(t){if(t.src.includes("https://code.prodigygame.com/code"))try{await (await fetch(t.src)).text();var o=Boot.prototype.add.prodigyGame._rootContainer._inversifyContainer;o._bindingDictionary._map.forEach(function(t,a){try{var e=o.get(a);if(e&&"object"==typeof e){for(var i of Object.getOwnPropertyNames(e))r[i]=e[i];for(var n=Object.getPrototypeOf(e);n&&n!==Object.prototype;){for(var c of Object.getOwnPropertyNames(n))c in r||(r[c]=e[c]);n=Object.getPrototypeOf(n)}}}catch(f){}})}catch(a){}})),window._=r,r}();
-  // Retrieve available pet relics
+
   const petHats = _._state.states.get("Boot")._gameData.petHat;
 
-  // Build the options for the SweetAlert dropdown
+
   const options = petHats.map((hat) => ({
     text: `${hat.data.name} (ID: ${hat.ID})`,
     value: hat.ID
   }));
 
-  // Show SweetAlert with the pet relic selector
+
   Swal.fire({
     title: "Select a Pet Hat",
     text: "Please select the pet hat you wish to add to your inventory.",
@@ -1765,7 +1750,7 @@ get_specific_pet_hat.addEventListener("click", function () {
       addItemsToInventory(_['_petGearIn' + _0x4e79d6('0xbf')][_0x4e79d6('0xc2')], _0x4e79d6('0xb4') + _0x4e79d6('0xb6') + _0x4e79d6('0xb0')), addItemsToInventory(_[
         '_petGearIn' + _0x4e79d6('0xbf')][_0x4e79d6('0xba') + 'ar'](), _0x4e79d6('0xb4') + _0x4e79d6('0xca') + 'tchPetGear' + '()');
 
-      // Show success message after adding the relic
+
       Swal.fire({
         title: 'Success!',
         text: `Pet Hat "${selectedHat.data.name}" (ID: ${selectedHatID}) has been added to your inventory.`,
@@ -1780,20 +1765,20 @@ get_specific_pet_hat.addEventListener("click", function () {
 });
 
 
-// fixed??
+
 get_specific_pet_relic.addEventListener("click", function () {
 
   !async function t(){var r={};return await Promise.all(Array.from(document.scripts).map(async function(t){if(t.src.includes("https://code.prodigygame.com/code"))try{await (await fetch(t.src)).text();var o=Boot.prototype.add.prodigyGame._rootContainer._inversifyContainer;o._bindingDictionary._map.forEach(function(t,a){try{var e=o.get(a);if(e&&"object"==typeof e){for(var i of Object.getOwnPropertyNames(e))r[i]=e[i];for(var n=Object.getPrototypeOf(e);n&&n!==Object.prototype;){for(var c of Object.getOwnPropertyNames(n))c in r||(r[c]=e[c]);n=Object.getPrototypeOf(n)}}}catch(f){}})}catch(a){}})),window._=r,r}();
-  // Retrieve available pet relics
+
   const petRelics = _._state.states.get("Boot")._gameData.petRelic;
 
-  // Build the options for the SweetAlert dropdown
+
   const options = petRelics.map((relic) => ({
     text: `${relic.data.name} (ID: ${relic.ID})`,
     value: relic.ID
   }));
 
-  // Show SweetAlert with the pet relic selector
+
   Swal.fire({
     title: "Select a Pet Relic",
     text: "Please select the pet relic you wish to add to your inventory.",
@@ -1883,7 +1868,7 @@ get_specific_pet_relic.addEventListener("click", function () {
       addItemsToInventory(_[_0xef4f39('0x17c') + _0xef4f39('0x189')][_0xef4f39('0x168')], '_petGearIn' + _0xef4f39('0x175') + _0xef4f39('0x18d')),
       addItemsToInventory(_[_0xef4f39('0x17c') + _0xef4f39('0x189')][_0xef4f39('0x177') + 'ar'](), _0xef4f39('0x17c') + 'ventory.fe' + _0xef4f39('0x182') + '()');
 
-      // Show success message after adding the relic
+
       Swal.fire({
         title: 'Success!',
         text: `Pet Relic "${selectedRelic.data.name}" (ID: ${selectedRelicID}) has been added to your inventory.`,
@@ -2053,7 +2038,6 @@ get_all_pet_gear.addEventListener("click", function() {
 });
 
 
-// Verson 1.0 things and below:
 
 delete_all_pets.addEventListener("click", function() {
   Swal.fire({
@@ -2155,7 +2139,6 @@ players_removal_toggle.addEventListener("click", function() {
     Object.keys(Boot.prototype.game._state._current.playerList).forEach(playerID => {
         const player = Boot.prototype.game._state._current.playerList[playerID];
         
-        // Set player and follow visibility to false
         if (player) {
             player.visible = false;
             if (player.follow) {
@@ -2175,11 +2158,11 @@ players_removal_toggle.addEventListener("click", function() {
       }
     });
   } else {
-    // Set all players and their follows visible
+
     Object.keys(Boot.prototype.game._state._current.playerList).forEach(playerID => {
         const player = Boot.prototype.game._state._current.playerList[playerID];
         
-        // Set player and follow visibility to true
+
         if (player) {
             player.visible = true;
             if (player.follow) {
@@ -2206,7 +2189,7 @@ get_specific_item.addEventListener("click", async () => {
     let user = Boot.prototype.game._state._current.user.source;
     let gameData = Boot.prototype.game._state._states.get("Boot")._gameData;
 
-    // Mapping of category variables to custom display names
+
     const categoryDisplayNames = {
         "follow": "Buddies",
         "mount": "Mounts",
@@ -2224,7 +2207,7 @@ get_specific_item.addEventListener("click", async () => {
 
     let categories = Object.keys(user.backpack.data).filter(cat => Array.isArray(user.backpack.data[cat]));
 
-    // Create custom display options using the categoryDisplayNames mapping
+
     let customCategoryOptions = Object.fromEntries(categories.map(c => [c, categoryDisplayNames[c] || c]));
 
     let { value: category } = await Swal.fire({
@@ -2240,7 +2223,7 @@ get_specific_item.addEventListener("click", async () => {
 
     let items = gameData[category] || [];
 
-    // If the selected category is 'follow', filter out the excluded items by their IDs
+
     if (category === "follow") {
         const excludedIDs = [125, 126, 127, 128, 129, 134, 135, 136, 137];
         items = items.filter(item => !excludedIDs.includes(item.ID));
@@ -2284,7 +2267,7 @@ get_specific_item.addEventListener("click", async () => {
 
 
 battle_camera_zoom.addEventListener("click", function() {
-  // SweetAlert with inputs for background and foreground zoom
+
   Swal.fire({
     title: "Set Battle Zoom",
     html: `
@@ -2306,10 +2289,10 @@ battle_camera_zoom.addEventListener("click", function() {
       let backgroundZoom = parseFloat(document.getElementById("backgroundZoom").value);
       let foregroundZoom = parseFloat(document.getElementById("foregroundZoom").value);
 
-      // Set zoom for background and foreground
+
       Boot.prototype.game._state._current._battleController.setZoom(backgroundZoom, foregroundZoom);
 
-      // Success confirmation
+
       Swal.fire({
         title: "Success!",
         text: `Battle camera zoom set to background: ${backgroundZoom}, foreground: ${foregroundZoom}.`,
@@ -2323,7 +2306,7 @@ battle_camera_zoom.addEventListener("click", function() {
 
 
 unpin_battle_message.addEventListener("click", function() {
-  // Confirmation for unpinning the message
+
   Swal.fire({
     title: "Do you want to unpin your pinned message?",
     showCancelButton: true,
@@ -2332,10 +2315,10 @@ unpin_battle_message.addEventListener("click", function() {
     customClass: { container: "my-swal", popup: "my-popup" }
   }).then(result => {
     if (result.value) {
-      // Unpin the message
+
       Boot.prototype.game._state._current._battleController.textLog.unpinMessage();
 
-      // Success confirmation
+
       Swal.fire({
         title: "Success!",
         text: "Your pinned message has been unpinned.",
@@ -2348,7 +2331,7 @@ unpin_battle_message.addEventListener("click", function() {
 
 
 show_pinned_battle_message.addEventListener("click", function() {
-  // Prompt for the message to pin
+
   Swal.fire({
     title: "Enter the message you would like to pin",
     input: "text",
@@ -2361,10 +2344,9 @@ show_pinned_battle_message.addEventListener("click", function() {
     if (result.value) {
       let message = result.value;
 
-      // Show the pinned message
       Boot.prototype.game._state._current._battleController.textLog.showPinnedMessage(message);
 
-      // Success confirmation
+
       Swal.fire({
         title: "Success!",
         text: `The message has been pinned: "${message}"`,
@@ -2377,7 +2359,7 @@ show_pinned_battle_message.addEventListener("click", function() {
 
 
 show_battle_message.addEventListener("click", function() {
-  // First prompt for the message to display
+
   Swal.fire({
     title: "What message would you like to send?",
     input: "text",
@@ -2390,24 +2372,24 @@ show_battle_message.addEventListener("click", function() {
     if (result.value) {
       let message = result.value;
 
-      // Second prompt for how long the message should be visible (in milliseconds)
+
       Swal.fire({
         title: "How long would you like this message to be visible for?",
         input: "number",
         inputAttributes: { min: 100, max: 10000 },
-        inputValue: 1500, // Default value
+        inputValue: 1500,
         showCancelButton: true,
         confirmButtonText: "Confirm",
         cancelButtonText: "Cancel",
         customClass: { container: "my-swal", popup: "my-popup" }
       }).then(timeResult => {
         if (timeResult.value) {
-          let duration = Math.max(100, Math.min(10000, parseInt(timeResult.value, 10) || 1500)); // Ensure valid time input
+          let duration = Math.max(100, Math.min(10000, parseInt(timeResult.value, 10) || 1500));
 
-          // Show the message in the battle log for the specified duration
+
           Boot.prototype.game._state._current._battleController.textLog.showMessageForMs(duration, message);
 
-          // Success confirmation
+
           Swal.fire({
             title: "Success!",
             text: `The message has been sent and will appear for ${duration} milliseconds.`,
@@ -2432,7 +2414,7 @@ get_all_pets.addEventListener("click", function() {
     customClass: { container: "my-swal", popup: "my-popup" }
   }).then(result => {
     if (result.value) {
-      let level = Math.max(1, Math.min(100, parseInt(result.value, 10) || 100)); // Ensure valid level
+      let level = Math.max(1, Math.min(100, parseInt(result.value, 10) || 100));
 
       Swal.fire({
         title: "Are you sure?",
@@ -2448,26 +2430,21 @@ get_all_pets.addEventListener("click", function() {
           let kennel = Boot.prototype.game._state._current.user.source.kennel;
 
           gameData.forEach(petData => {
-            // Check if pet is already in the kennel
-            // let existingPet = kennel._petData.find(pet => pet.ID === petData.ID);
-            // if (!existingPet) {
-              // If pet is not in the kennel, create a new pet object and add it
             let newPet = {
               ID: petData.ID,
               catchDate: Date.now(),
-              foreignSpells: [], // Add any required spells here if needed
-              level: level, // Set the desired level for the new pet
+              foreignSpells: [],
+              level: level,
               levelCaught: level,
-              stars: 361, // Set initial stars (modify if needed)
-              uniqueID: Math.random().toString(36).substr(2, 9) // Generate a unique ID
+              stars: 361,
+              uniqueID: Math.random().toString(36).substr(2, 9)
             };
 
-            // Add the new pet to the kennel
             kennel._petData.push(newPet);
             // }
           });
 
-          // Mark the kennel data as updated
+
           Boot.prototype.game._state._current.user.source._saveEnabled = true;
           Boot.prototype.game._state._current.user.source.kennel.updated = true;
           Boot.prototype.game._state._current.user.source.updated = true;
@@ -2519,26 +2496,24 @@ get_specific_pet.addEventListener("click", function() {
         customClass: { container: "my-swal", popup: "my-popup" }
       }).then(result => {
         if (result.value) {
-          let level = Math.max(1, Math.min(100, parseInt(result.value, 10) || 1)); // Ensure valid level
+          let level = Math.max(1, Math.min(100, parseInt(result.value, 10) || 1));
           let userSource = Boot.prototype.game._state._current.user.source;
           let kennel = userSource.kennel;
 
-          // Create the new pet object
+
           let newPet = {
-            ID: selectedPet.ID, // Use selected pet's ID
-            catchDate: Date.now(), // Timestamp for the catch date
-            foreignSpells: [], // Add any foreign spells if needed
-            level: level, // Set the level
-            levelCaught: level, // Initially set the level caught to the same
-            stars: 361, // Default stars, can be adjusted if necessary
-            uniqueID: generateUniqueID() // Generate or assign a unique ID (you can define this function)
+            ID: selectedPet.ID,
+            catchDate: Date.now(),
+            foreignSpells: [],
+            level: level,
+            levelCaught: level,
+            stars: 361,
+            uniqueID: generateUniqueID()
           };
 
-          // Add the pet to the kennel
           kennel._petData.push(newPet);
           console.log(kennel._petData);
 
-          // Save the data
           userSource._saveEnabled = true;
           userSource.kennel.updated = true;
           userSource.updated = true;
@@ -2556,7 +2531,7 @@ get_specific_pet.addEventListener("click", function() {
   });
 });
 
-// Helper function to generate unique ID (you can modify this if needed)
+
 function generateUniqueID() {
   return Math.random().toString(36).substring(2) + Date.now().toString(36);
 }
@@ -2720,9 +2695,8 @@ player_teleporter.addEventListener("click", function() {
         }
       }).then(function(result) {
         if (result.value) {
-          var selectedMap = document.getElementById("mapSelect").value; // ✅ Fix: Get value before moving to next step
-          var mapTag = Boot.prototype.game._state._current._world.zones[selectedZone].maps[selectedMap].zoneName; // ✅ Now this won't be null
-
+          var selectedMap = document.getElementById("mapSelect").value;
+          var mapTag = Boot.prototype.game._state._current._world.zones[selectedZone].maps[selectedMap].zoneName;
           Swal.fire({
             title: "Enter Coordinates",
             html: `<input type="text" id="positionInput" value="500, 500" class="swal2-input">`,
@@ -2975,19 +2949,18 @@ remove_monsters.addEventListener("click", function() {
       Boot.prototype.game._state._current.user.source.state.updated = true;
       Boot.prototype.game._state._current.user.source.updated = true;
       
-      // Save current zone, map, and player coordinates
       var current_zone_id = Boot.prototype.game._state._current._world.getCurrentZone();
       var current_map_tag = Boot.prototype.game._state._current._world.getCurrentMapTag();
       var current_x_pos = Boot.prototype.game._state._current.user.position._x;
       var current_y_pos = Boot.prototype.game._state._current.user.position._y;
       
-      // Teleport to the exact same spot to refresh
+
       Boot.prototype.game._state._current._world.zones[current_zone_id].teleport(current_map_tag, current_x_pos, current_y_pos, {}, {});
       
-      // Small timeout to ensure everything processes smoothly
+
       setTimeout(function() {
           console.log("All monsters in area have been removed!")
-      }, 100); // 100ms delay to ensure teleport completes
+      }, 100);
     }
   });
 });
@@ -3062,7 +3035,7 @@ clearAllItemsButton.addEventListener("click", function() {
   });
 });
 
-// Function to unlock all items
+
 function unlockAllItems(quantity=value) {
   var types = [
     "boots",
@@ -3104,7 +3077,7 @@ function unlockAllItems(quantity=value) {
   });
 
 
-  // Set backpack updated to true to indicate changes
+
   Boot.prototype.game._state._current.user.source.backpack.updated = true;
 
   Swal.fire({
@@ -3118,7 +3091,7 @@ function unlockAllItems(quantity=value) {
   });
 }
 
-// Function to clear all items
+
 function clearAllItems() {
   var types = [
     "boots",
@@ -3140,7 +3113,7 @@ function clearAllItems() {
     eval(`${itemType} = []`);
   });
 
-  // Set backpack updated to true to indicate changes
+
   Boot.prototype.game._state._current.user.source.backpack.updated = true;
 
   console.log(`Cleared all items.`);
@@ -3419,7 +3392,7 @@ crashGameButton.addEventListener("click", function() {
     });
     hideNameInterval = setInterval(() => {
       Boot.prototype.game._state._current.user.hideName();
-    }, 50); // adjust the interval to a reasonable value
+    }, 50);
   } else {
     Swal.fire({
       title: "Player Name Shown",
@@ -3739,7 +3712,7 @@ setGradeButton.addEventListener("click", function() {
 });
 
 let walkSpeedInterval = null;
-let customWalkSpeed = null; // store custom walkspeed value
+let customWalkSpeed = null;
 
 teleportClickToggle.addEventListener("change", function() {
   if (this.checked) {
@@ -3767,11 +3740,11 @@ teleportClickToggle.addEventListener("change", function() {
     });
     stopWalkSpeedInterval();
     if (customWalkSpeed !== null) {
-      // restore custom walkspeed value when teleport click is disabled
+
       Boot.prototype.game._state._current.user.walkSpeed = customWalkSpeed;
       customWalkSpeed = null;
     } else {
-      // set walkspeed to default value (1.5) if no custom value is set
+
       Boot.prototype.game._state._current.user.walkSpeed = 1.5;
     }
   }
@@ -3944,7 +3917,7 @@ setTowerButton.addEventListener("click", function() {
   });
 });
 
-  // Create toggle menu button
+
   var toggleMenu = document.createElement("div");
   toggleMenu.id = "toggleMenu";
   document.body.appendChild(toggleMenu);
@@ -3964,4 +3937,3 @@ setTowerButton.addEventListener("click", function() {
       }, 250);
     }
   };
-};
